@@ -30,11 +30,11 @@ from beets import config
 import six
 
 
-class TerminalImportSessionFixture(TerminalImportSession):
+class TestTerminalImportSession(TerminalImportSession):
 
     def __init__(self, *args, **kwargs):
         self.io = kwargs.pop('io')
-        super(TerminalImportSessionFixture, self).__init__(*args, **kwargs)
+        super(TestTerminalImportSession, self).__init__(*args, **kwargs)
         self._choices = []
 
     default_choice = importer.action.APPLY
@@ -47,11 +47,11 @@ class TerminalImportSessionFixture(TerminalImportSession):
 
     def choose_match(self, task):
         self._add_choice_input()
-        return super(TerminalImportSessionFixture, self).choose_match(task)
+        return super(TestTerminalImportSession, self).choose_match(task)
 
     def choose_item(self, task):
         self._add_choice_input()
-        return super(TerminalImportSessionFixture, self).choose_item(task)
+        return super(TestTerminalImportSession, self).choose_item(task)
 
     def _add_choice_input(self):
         try:
@@ -96,7 +96,7 @@ class TerminalImportSessionSetup(object):
         if not hasattr(self, 'io'):
             self.io = DummyIO()
         self.io.install()
-        self.importer = TerminalImportSessionFixture(
+        self.importer = TestTerminalImportSession(
             self.lib, loghandler=None, query=None, io=self.io,
             paths=[import_dir or self.import_dir],
         )
